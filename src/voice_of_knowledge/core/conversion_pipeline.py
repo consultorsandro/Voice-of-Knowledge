@@ -9,6 +9,19 @@ from voice_of_knowledge.tts.kokoro_engine import KokoroEngine
 
 
 class ConversionPipeline:
+
+    @staticmethod
+    def build_output_path(
+        input_path: str,
+        output_dir: str,
+        index: int,
+    ) -> Path:
+        source_name = Path(input_path).stem
+
+        return Path(output_dir) / (
+            f"parte_{index:03d}_{source_name}.mp3"
+        )
+
     @staticmethod
     def prepare_text(
         input_path: str,
@@ -60,7 +73,11 @@ class ConversionPipeline:
                 print("Conversão cancelada.")
                 break
 
-            output_path = Path(output_dir) / f"parte_{index:03d}.mp3"
+            output_path = ConversionPipeline.build_output_path(
+                input_path,
+                output_dir,
+                index,
+            )
 
             if output_path.exists():
                 print(
@@ -115,7 +132,11 @@ class ConversionPipeline:
                 print("Conversão cancelada.")
                 break
 
-            output_path = Path(output_dir) / f"parte_{index:03d}.mp3"
+            output_path = ConversionPipeline.build_output_path(
+                input_path,
+                output_dir,
+                index,
+            )
           
             if output_path.exists():
                 print(
