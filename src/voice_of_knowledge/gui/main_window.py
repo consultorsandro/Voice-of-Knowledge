@@ -54,7 +54,7 @@ class MainWindow(QMainWindow):
 
         self.max_words_spin = QSpinBox()
         self.max_words_spin.setRange(50, 2000)
-        self.max_words_spin.setValue(350)
+        self.max_words_spin.setValue(1500)
         self.max_words_spin.setSuffix(" palavras")
 
         self.voice_combo = QComboBox()
